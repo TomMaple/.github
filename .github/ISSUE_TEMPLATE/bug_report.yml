@@ -1,0 +1,50 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [ "bug", "needs triage" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security vulnerabilities must not be reported here: see the [security policy](https://github.com/TomMaple/.github/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: The NuGet package and its version, e.g. Maple.Result 2.8.12.
+    validations:
+      required: true
+  - type: input
+    id: dotnet
+    attributes:
+      label: .NET version
+      description: The target framework and the SDK or runtime version, e.g. net10.0 / 10.0.100.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happens, and in which situation?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code that shows the problem.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exception and stack trace, if any.
+    validations:
+      required: true
