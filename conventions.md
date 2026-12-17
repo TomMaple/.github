@@ -12,14 +12,14 @@ code that is older than a rule follows it when it is changed next.
 	* `main`,
 	* `feature/{issue_id}-{kebab-case-name}`
 	* `bugfix/{issue_id}-{kebab-case-name}`
-1. Branches:
-	* Create a branch from an up-to-date `main`, after the previous pull request is merged.
-	* Delete a branch once its pull request is merged.
+1. Create a branch from an up-to-date `main`, after the previous pull request is merged.
 1. Commit messages:
 	* [Conventional commits](https://www.conventionalcommits.org/)
 	* Past tense
 	* The issue number at the end of the subject, e.g., `feat: Rejected invalid ErrorUri tags (#112)`.
-	* A breaking change is marked with `!` (e.g., `feat!:`) or a `BREAKING CHANGE:` footer; it drives the version bump.
+	* A breaking change is marked with `!` (e.g., `feat!: …`) or a `BREAKING CHANGE:` footer; it drives the version bump. In
+	  a pull request, the mark is in the title or at the end of the description: a `!` on a branch commit alone is lost in a
+	  squash merge.
 1. Commits:
 	* The changes of a pull request are grouped by step and type: each commit is one step of the change, of one type, so a
 	  type may have several commits. For example:
@@ -42,27 +42,17 @@ code that is older than a rule follows it when it is changed next.
 	  code (see *Documentation*).
 
 	The checks `build`, `pr-title`, `Analyze (csharp)` and `Analyze (actions)` are required in every repository; a
-	repository may require more. `build` also restores in locked mode (`packages.lock.json`), checks the formatting and the
-	coverage, and packs the library. On a pull request without code changes (e.g., only `docs/`), the jobs that need code
-	are skipped, which counts as passed.
+	repository may require more.
 1. Pull requests:
 	* The title follows the commit message rules: a squash merge turns the title into the subject of the commit on
 	  `main` and the description into its body, so the release notes and the version bump come from them.
-	* A breaking change is marked with `!` in the title (e.g., `feat!: …`) or a `BREAKING CHANGE:` footer at the end of
-	  the description; a `!` on a branch commit alone is lost in a squash merge.
 	* The description links the issue with `Closes #…`.
-	* Every review thread is resolved before the merge, also the notes of CodeQL.
 1. Merging:
 	* Squash and merge by default, including contributor and Dependabot pull requests.
 	* Create a merge commit only for your own branch whose every commit is a signed conventional commit; the commits
 	  then reach `main` unchanged.
-	* Rebase merging is disabled.
-	* Dependabot pull requests for NuGet minor and patch updates merge automatically once the required checks pass, also
-	  those of the runtime dependencies: such an update raises the minimum version of the package, so the notes of the next
-	  release mention it. NuGet majors and GitHub Actions updates are reviewed and merged by hand.
-	* Dependabot does not propose the majors of the packages versioned with .NET (`Microsoft.Extensions.*` and
-	  `Microsoft.AspNetCore.*`) where `.github/dependabot.yml` ignores them: their major version is the version of .NET, so
-	  such an update comes by hand, with the change of the target framework.
+	* Dependabot pull requests for NuGet minor and patch updates merge automatically; the others are merged by hand. An
+	  update of a runtime dependency raises the minimum version of the package, so the next release notes mention it.
 1. Workflows:
 	* Every action is pinned to a full commit SHA with the version in a comment (`uses: owner/action@<sha> # vX.Y.Z`);
 	  the repository rejects unpinned actions.
@@ -75,9 +65,8 @@ code that is older than a rule follows it when it is changed next.
 	* [Framework design guidelines](https://learn.microsoft.com/dotnet/standard/design-guidelines/) (public API) and
 	  [C# coding conventions](https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 	  (code style); where they differ from the rules below or from `.editorconfig`, the rules here win.
-	* Indent character: *space*.
-	* Constant naming style: *PascalCase*.
-	* Formatting: `.editorconfig`; lines up to 160 characters, also in the tests.
+	* Formatting: `.editorconfig`; lines up to 160 characters, also in the tests. `dotnet format` and the build check only a
+	  part of it: Rider applies more, and the rest is done by hand.
 	* Every source file starts with the SPDX license identifier and the copyright header.
 	* The members of a type are in this order, also in the tests; a region is there only where the type needs it, and the
 	  members are ordered alphabetically within each `#region`:
@@ -117,10 +106,8 @@ code that is older than a rule follows it when it is changed next.
 	  they fit: a chain of two calls that starts with `AsSpan()` or ends in `ToString()` or `ConfigureAwait(false)`, and a
 	  chain in an arm of a `switch` expression. In the tests and the samples, chained calls go one per line unless the whole
 	  statement fits on one line; those of an `ErrorBuilder` always do.
-	* An expression-bodied method or local function is never written on one line: the `=>` starts the next line, indented
-	  once (e.g., `private static bool IsFunction(SyntaxNode node)` and, on the next line, `=> node is …;`). Any other `=>`
-	  that is followed by a line break (a lambda, a property, a switch expression arm) starts the next line too, unless it
-	  opens a block (`{`).
+	* The `=>` of an expression-bodied method or local function always starts a new line, indented once; any other `=>` does
+	  so only where the line breaks there, unless it opens a block (`{`).
 	* Conditional expressions (`?:`) go one operand per line, with `?` and `:` at the start of the line.
 	* Logical expressions (`&&`, `||`) go one operand per line, even when short, with the operator at the start of the
 	  line. A short nested group in parentheses may stay on one line:
@@ -138,7 +125,6 @@ code that is older than a rule follows it when it is changed next.
 	  var title = error.Title
 	      ?? throw new InvalidOperationException("The error has no title.");
 	  ```
-	* An `if` whose condition spans several lines has braces (IDE0011).
 	* Empty lines:
 		* before a control-flow statement (`return`, `throw`, `break`, `continue`, `goto`, `yield return`, `yield break`),
 		  except:
@@ -173,7 +159,6 @@ code that is older than a rule follows it when it is changed next.
 	  precede. Tests may pass calls and other expressions as arguments where it keeps them readable.
 	* Exceptions name the caller’s parameter rather than the parameter of an internal helper.
 1. XML documentation and comments
-	* Every public member is documented (`GenerateDocumentationFile` is on).
 	* Documentation shared by several members is written once and inherited with `<inheritdoc cref="…" />`; the local
 	  tags (e.g., `<summary>`, `<returns>`) go before it.
 	* The XML documentation says what a member does and how to use it, not why the code was created. Where the reason helps
