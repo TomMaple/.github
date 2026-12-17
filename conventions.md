@@ -21,7 +21,11 @@ code that is older than a rule follows it when it is changed next.
 	* The issue number at the end of the subject, e.g., `feat: Rejected invalid ErrorUri tags (#112)`.
 	* A breaking change is marked with `!` (e.g., `feat!:`) or a `BREAKING CHANGE:` footer; it drives the version bump.
 1. Commits:
-	* The changes of a pull request are grouped into one commit per type (e.g., `build:`, `feat:`, `test:`, `ci:`).
+	* The changes of a pull request are grouped by step and type: each commit is one step of the change, of one type, so a
+	  type may have several commits. For example:
+		1. `refactor:` a rename of a type that affects many files,
+		1. `refactor:` a reorganization of the folders, with the namespaces that change with it,
+		1. `docs:` an update of `README.md`.
 	* Changes in the `docs` folder and of the READMEs go in a separate `docs:` commit, made after all the other changes
 	  (code and tests) are committed.
 1. Signing:
