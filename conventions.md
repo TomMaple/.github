@@ -172,10 +172,15 @@ code that is older than a rule follows it when it is changed next.
 	  The exceptions are a `this(…)` or `base(…)` constructor initializer and a field initializer, which no statement can
 	  precede. Tests may pass calls and other expressions as arguments where it keeps them readable.
 	* Exceptions name the caller’s parameter rather than the parameter of an internal helper.
-1. XML documentation
+1. XML documentation and comments
 	* Every public member is documented (`GenerateDocumentationFile` is on).
 	* Documentation shared by several members is written once and inherited with `<inheritdoc cref="…" />`; the local
 	  tags (e.g., `<summary>`, `<returns>`) go before it.
+	* The XML documentation says what a member does and how to use it, not why the code was created. Where the reason helps
+	  the reader of the code, it goes in a regular comment (`//` or `/* … */`).
+	* Neither the XML documentation nor a comment tells how we got there (e.g., earlier versions of the code, attempts that
+	  were dropped, or the discussion behind a choice). If that is worth keeping, it goes in the design decisions of the
+	  repository (`docs/design-decisions.md`).
 1. Tests
 	* Types: unit, integration, functional, guard (convention); one test project per type and project of `src`, named
 	  `<project>.Tests.<Type>` (e.g., `src/Maple.Result` → `tests/Maple.Result.Tests.Unit`).
