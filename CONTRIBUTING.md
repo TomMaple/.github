@@ -1,8 +1,9 @@
 # Contributing
 
 Thank you for helping. This guide applies to every repository of [TomMaple](https://github.com/TomMaple) that has no
-`CONTRIBUTING.md` of its own. A repository's `docs/conventions.md`, where it exists, has the detailed rules and wins
-over this guide.
+`CONTRIBUTING.md` of its own. The detailed rules of the `Maple.*` repositories are in the shared
+[conventions](conventions.md), which win over this guide; a repository's `docs/conventions.md` adds what is specific to
+that repository, and wins over both.
 
 ## Where to go
 
