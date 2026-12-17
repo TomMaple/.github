@@ -86,9 +86,13 @@ code that is older than a rule follows it when it is changed next.
 		   blocks). A static field whose initializer reads another static field comes after it, as static fields are
 		   initialized in the order of the code. A type that holds only constants and static readonly fields, or whose
 		   methods only build some of its values, has no such region.
-		1. `#region read-only fields`: the instance `readonly` fields. A type whose only members are read-only fields has no
-		   such region.
-		1. The other fields.
+		1. `#region dependencies`: the instance fields that are set from a constructor parameter and whose behaviour the type
+		   uses: a service, a delegate, a `TimeProvider` or a test fixture (e.g., `_mapError`, `_timeProvider`, `_fixture`).
+		   They are usually `readonly`. A parameter of a primary constructor that is used directly has no field, so it is in
+		   no region.
+		1. `#region fields`: the other instance fields, first the `readonly` ones, then the mutable ones. This includes data
+		   that is passed to the constructor (e.g., `_value`, `_body`) and an object that the type creates itself (e.g.,
+		   `_entries`, `_lock`). A type whose only members are fields has no such region.
 		1. `#region constructors`: every constructor, also a private one, an empty one that only restricts access, a static
 		   one and the one of a test class. A primary constructor, which is part of the type declaration, and a type whose
 		   only members are constructors (e.g., an exception type whose constructors call `base(…)`) have no such region.
@@ -128,6 +132,12 @@ code that is older than a rule follows it when it is changed next.
 	  ```
 
 	  A chain of `??` with three operands or more is split the same way.
+	* A `?? throw …` always starts a new line, indented once, even when the statement fits on one line:
+
+	  ```csharp
+	  var title = error.Title
+	      ?? throw new InvalidOperationException("The error has no title.");
+	  ```
 	* An `if` whose condition spans several lines has braces (IDE0011).
 	* Empty lines:
 		* before a control-flow statement (`return`, `throw`, `break`, `continue`, `goto`, `yield return`, `yield break`),
