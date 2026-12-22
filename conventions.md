@@ -143,6 +143,10 @@ code that is older than a rule follows it when it is changed next.
 		* after each section of a `switch` statement that spans several lines (after its `break` or `return`), except the
 		  last one; a comment that belongs to a section goes right above its label, after the empty line, and labels that
 		  share a section stay together;
+		* between the arms of a `switch` expression, consider it when at least one arm spans several lines: yes when there
+		  are only a few arms (e.g., `ExceptionMapper.Map` of `Maple.Result.Extensions.HttpClient`) or when many of them span
+		  several lines; no when a few such arms are among many one-line arms. Separate all the arms or none, and never when
+		  every arm is on one line;
 		* after a statement that spans several lines, unless the next line closes the block (`}`);
 		* after `#region` and before `#endregion`, so that the region’s content is set off from both.
 	* In `src`, an argument or an initializer value is a simple expression: a variable, a constant or a literal, a member
