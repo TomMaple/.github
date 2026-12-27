@@ -68,6 +68,7 @@ code that is older than a rule follows it when it is changed next.
 	* Formatting: `.editorconfig`; lines up to 160 characters, also in the tests. `dotnet format` and the build check only a
 	  part of it: Rider applies more, and the rest is done by hand.
 	* Every source file starts with the SPDX license identifier and the copyright header.
+	* A class or a record is `sealed`, also in the tests, unless it is static or another type derives from it.
 	* The members of a type are in this order, also in the tests; a region is there only where the type needs it, and the
 	  members are ordered alphabetically within each `#region`:
 		1. `#region consts`: every `const` and every `static readonly` field, whatever its access (e.g., also a
