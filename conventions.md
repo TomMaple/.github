@@ -99,6 +99,17 @@ code that is older than a rule follows it when it is changed next.
 		1. `#region nested types`: the nested types. A type used as a namespace, whose members are public nested types and
 		   the helper methods for them (e.g., `MediaTypeNames` of .NET), has no such region; an `extension` block is not a
 		   nested type.
+	* A helper of a method is a private method, also in the tests, rather than a local function. A local function is used
+	  only where it is the best option, for a reason that a private method does not meet, which a `//` comment above it
+	  gives. For example:
+		* it captures locals of the method that a private method would need as many parameters, or would have to change
+		  through `ref` parameters (e.g., an event handler that the method subscribes and unsubscribes, and that records
+		  what it receives in a local);
+		* it is the iterator or the `async` part of a method that checks its arguments when it is called, so that nothing
+		  else in the type can call that part without the checks.
+
+	  That only one method calls the helper, or that it would stay next to the code that calls it, is not such a reason:
+	  the `#region helper methods` holds these methods. A lambda that is passed as an argument is not a local function.
 	* Extension members are declared in C# 14 extension blocks, one block per receiver (e.g., `extension(Error error)`),
 	  with a `<summary>` and a `<param>` for the receiver; the classic `this` parameter is not used. They compile to static
 	  extension methods, which every C# version and other .NET languages can call; the reference pages show them in that
