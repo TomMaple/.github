@@ -88,8 +88,8 @@ code that is older than a rule follows it when it is changed next.
 		   only members are constructors (e.g., an exception type whose constructors call `base(…)`) have no such region.
 		1. The other members.
 		1. `#region serialization`: in an extension item of an error (a type that implements `IErrorExtension<TSelf>` or
-		   `IPublicErrorExtension<TSelf>`), the members that write and read the item: `MemberName`, `GetValue` (also its
-		   explicit interface implementation), `TryRead`, `TryReadValue` and `Write`, with their overloads. After them,
+		   `IPublicErrorExtension<TSelf>`), the members that write and read the item: `GetValue` (also its explicit
+		   interface implementation), `MemberName`, `TryRead`, `TryReadValue` and `Write`, with their overloads. After them,
 		   in the same region, come the private methods that only they use, so each of the two groups is ordered
 		   alphabetically on its own. A private method that another member uses too is a helper method.
 		1. `#region helper methods`: the private, protected and private protected methods that no other region holds. These
