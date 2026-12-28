@@ -87,6 +87,11 @@ code that is older than a rule follows it when it is changed next.
 		   one and the one of a test class. A primary constructor, which is part of the type declaration, and a type whose
 		   only members are constructors (e.g., an exception type whose constructors call `base(…)`) have no such region.
 		1. The other members.
+		1. `#region serialization`: in an extension item of an error (a type that implements `IErrorExtension<TSelf>` or
+		   `IPublicErrorExtension<TSelf>`), the members that write and read the item: `MemberName`, `GetValue` (also its
+		   explicit interface implementation), `TryRead`, `TryReadValue` and `Write`, with their overloads. After them,
+		   in the same region, come the private methods that only they use, so each of the two groups is ordered
+		   alphabetically on its own. A private method that another member uses too is a helper method.
 		1. `#region helper methods`: the private, protected and private protected methods that no other region holds. These
 		   are not helper methods:
 			* an `internal` method, which is the API of its type in the assembly;
@@ -110,6 +115,11 @@ code that is older than a rule follows it when it is changed next.
 
 	  That only one method calls the helper, or that it would stay next to the code that calls it, is not such a reason:
 	  the `#region helper methods` holds these methods. A lambda that is passed as an argument is not a local function.
+	* The public methods of the `#region serialization` have `[EditorBrowsable(EditorBrowsableState.Never)]`, so that the
+	  completion of an editor does not offer them: libraries call them, through the interfaces, while an application uses
+	  `Error.With`, `Error.TryGet<T>` and the properties of the item. `MemberName` stays visible, as an application may need
+	  the name (e.g., for `ErrorBuilder.SetRawMember`), and so do the members of the interfaces, for the authors of an item
+	  or of a library that writes a response. The methods stay public and keep their reference pages.
 	* Extension members are declared in C# 14 extension blocks, one block per receiver (e.g., `extension(Error error)`),
 	  with a `<summary>` and a `<param>` for the receiver; the classic `this` parameter is not used. They compile to static
 	  extension methods, which every C# version and other .NET languages can call; the reference pages show them in that
