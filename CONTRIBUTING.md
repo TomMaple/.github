@@ -20,7 +20,8 @@ you spend time on it.
 
 ## Making a change
 
-Prerequisites: the .NET SDK version in the repository's `global.json`.
+Prerequisites: the .NET 10 SDK, and Python 3 for the check scripts of a repository that has them (`.github/scripts`; its
+`docs/conventions.md` says which ones to run). The packages come from nuget.org with `dotnet restore`.
 
 ```sh
 dotnet restore
@@ -35,6 +36,18 @@ dotnet format               # CI runs `dotnet format --verify-no-changes`
 - **Tests:** every change comes with tests; every bug fix with a test that fails without the fix.
 - **Documentation:** update the reference pages and the README when the public API changes.
 - **Breaking changes:** mark them with `!` (e.g. `feat!: …`) and describe how to update the calling code.
+
+## Dependencies
+
+- **Selected:** a library has as few runtime dependencies as possible, as each one becomes a dependency of its users. Suggest
+  a new one in an issue first, with what it is for and why .NET itself is not enough. It has to be maintained, and its
+  license has to allow its use in an MIT-licensed project.
+- **Obtained:** from nuget.org only. The lock files (`packages.lock.json`) pin the version and the hash of every package,
+  and CI fails when they do not match. A library that is compatible with Native AOT has none (see the
+  [conventions](conventions.md#not-used-and-why)). GitHub Actions are pinned to a commit.
+- **Tracked:** Dependabot looks for updates every week, and proposes a version when it is at least 7 days old. The build
+  in CI fails when a package has a known vulnerability of any severity, so it is updated or replaced before the next
+  change of the code is merged or released.
 
 ## Pull requests
 
