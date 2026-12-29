@@ -5,7 +5,8 @@ them in every repository that has no file of the same kind of its own:
 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): the Contributor Covenant 2.1, with additions;
 - [SECURITY.md](SECURITY.md): supported versions and private vulnerability reporting;
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to ask, report and contribute;
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to ask, report and contribute, and how the dependencies are managed;
+- [GOVERNANCE.md](GOVERNANCE.md): the maintainers, and who has access to what;
 - [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE): bug report and feature request forms; blank issues are disabled;
 - [.github/pull_request_template.md](.github/pull_request_template.md): the pull request checklist.
 
